@@ -12,9 +12,15 @@ export const FONTS = {
   phonetics: "'EB Garamond', Georgia, 'Times New Roman', serif",
 };
 
+// Jomolhari draws the subjoined ca on a dotted circle in this Sanskrit stack.
+export function tibetanFont(text) {
+  return text.includes('ཤྕ') ? "'Noto Serif Tibetan', " + FONTS.tibetan : FONTS.tibetan;
+}
+
 export async function loadFonts() {
   await Promise.allSettled([
     document.fonts.load("100px 'Jomolhari'", 'ཧཱུྃ'),
+    document.fonts.load("100px 'Noto Serif Tibetan'", 'ཤྕ'),
     document.fonts.load("500 100px 'EB Garamond'", 'OM āḥ'),
   ]);
 }
@@ -146,12 +152,16 @@ export function makeGlyphSet(tokens, { script = 'tibetan', px = 96, radius = 0.2
   probe.font = font;
 
   const unique = [...new Set(tokens)];
-  const metrics = new Map(unique.map(t => [t, probe.measureText(t)]));
   const em = probe.measureText(script === 'phonetics' ? 'H' : 'ཨ');
+  const metrics = new Map(unique.map(t => {
+    const tokenFont = script === 'tibetan' ? `${px}px ${tibetanFont(t)}` : font;
+    probe.font = tokenFont;
+    return [t, { font: tokenFont, bounds: probe.measureText(t) }];
+  }));
   const emA = em.fontBoundingBoxAscent ?? px * 0.8;
   const emD = em.fontBoundingBoxDescent ?? px * 0.2;
   let ascent = emA * 0.5, descent = 0;
-  for (const m of metrics.values()) {
+  for (const { bounds: m } of metrics.values()) {
     ascent = Math.max(ascent, m.actualBoundingBoxAscent ?? px * 0.8);
     descent = Math.max(descent, m.actualBoundingBoxDescent ?? px * 0.2);
   }
@@ -165,11 +175,11 @@ export function makeGlyphSet(tokens, { script = 'tibetan', px = 96, radius = 0.2
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   const glyphs = new Map(), keys = [];
   for (const t of unique) {
-    const key = [font, radius, t].join('\0');
+    const { font: tokenFont, bounds: m } = metrics.get(t);
+    const key = [tokenFont, radius, t].join('\0');
     keys.push(key);
     const hit = cache.get(key);
     if (hit) { cache.delete(key); cache.set(key, hit); hit.users++; glyphs.set(t, hit.glyph); continue; }
-    const m = metrics.get(t);
     const left = Math.max(0, m.actualBoundingBoxLeft ?? 0);
     const right = Math.max(m.width, m.actualBoundingBoxRight ?? m.width);
     const gAscent = Math.max(emA * 0.5, m.actualBoundingBoxAscent ?? px * 0.8);
@@ -185,7 +195,7 @@ export function makeGlyphSet(tokens, { script = 'tibetan', px = 96, radius = 0.2
     const ch = Math.max(1, Math.min(h, Math.ceil(baseline + (m.actualBoundingBoxDescent ?? gDescent)) + reach) - cy);
 
     canvas.width = cw; canvas.height = ch;          // also clears it
-    ctx.font = font;
+    ctx.font = tokenFont;
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#fff';
     ctx.fillText(t, ox - cx, baseline - cy);

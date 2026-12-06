@@ -2,7 +2,7 @@
 // so an active recitation never mixes two releases or reloads without consent.
 // Run node scripts/update-precache.mjs after editing shipped files.
 // BEGIN GENERATED
-const VERSION = '091927db63fb3449';
+const VERSION = '5ca8552b17f42c67';
 const PRECACHE = [
   "app.css",
   "fonts/EBGaramond-Medium-latin-ext.woff2",
@@ -10,6 +10,8 @@ const PRECACHE = [
   "fonts/EBGaramond-MediumItalic-latin-ext.woff2",
   "fonts/EBGaramond-MediumItalic-latin.woff2",
   "fonts/Jomolhari-Regular.woff2",
+  "fonts/NotoSerifTibetan-OFL.txt",
+  "fonts/NotoSerifTibetan-stack.ttf",
   "icons/apple-touch-icon.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
