@@ -19,6 +19,6 @@ export default shortMantra({
     blur: 0.16,
     opacity: { min: 0.42, max: 0.96, exp: 1.5, tilt: true },
   })],
-  motion: { period: 12 },
+  motion: { period: 8 },
   view: { angle: 32 },
 });
