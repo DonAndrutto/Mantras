@@ -6,7 +6,7 @@ export default shortMantra({
   tibetanName: 'རྡོ་རྗེ་རྣམ་པར་འཇོམས་པ།',
   subtitle: 'Vajravidarana mantra around HUNG',
   palette: 'darkGreen',
-  seats: { lotus: true, moon: true, sun: false },
+  seats: { sun: true },
   seed: { text: 'ཧཱུྃ', phonetics: 'hung', opacity: 0.95, blur: 0.16 },
   rings: [ring({
     text: 'ན་མཤྕཎྜ་བཛྲ་ཀྲོ་དྷཱ་ཡ། ཧུ་ལུ་ཧུ་ལུ། ཏིཥྛ་ཏིཥྛ། བྷནྡྷ་བྷནྡྷ། ཧ་ན་ཧ་ན། ཨ་མྲྀ་ཏེ་ཧཱུྃ་ཕཊ།',
