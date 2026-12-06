@@ -3,6 +3,7 @@ import { shortMantra, ring } from './shared.js';
 export default shortMantra({
   id: 'vajravidarana',
   name: 'Vajravidarana',
+  tibetanName: 'རྡོ་རྗེ་རྣམ་པར་འཇོམས་པ།',
   subtitle: 'Vajravidarana mantra around HUNG',
   palette: 'darkGreen',
   seats: { lotus: true, moon: true, sun: false },
