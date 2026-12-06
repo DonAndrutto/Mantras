@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { MANTRAS, findMantra, withVariant } from '../mantras/index.js';
 import { loadSettings, saveSettings, defaultsFor, loadCount, changeCount, countKey, lastMantra, rememberMantra, loadVariant, saveVariant, PERIOD_MIN, PERIOD_MAX, validateSetting } from './settings.js';
-import { loadFonts } from './glyphs.js';
+import { loadFonts, tibetanFont } from './glyphs.js';
 import { Stage } from './stage.js';
 import { fixedPose, createControls } from './camera.js';
 import { vrSupported, enterVR } from './xr.js';
@@ -313,6 +313,7 @@ function showFront() {
   if (k === frontKey) return;
   frontKey = k;
   $('readTib').textContent = f?.tibetan || '';
+  $('readTib').style.fontFamily = tibetanFont(f?.tibetan || '');
   $('readPho').textContent = f?.phonetics || '';
 }
 

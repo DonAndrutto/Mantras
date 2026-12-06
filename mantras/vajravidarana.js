@@ -14,7 +14,7 @@ export default shortMantra({
       'hu', 'lu', 'hu', 'lu', 'tishtha', 'tishtha', 'bhendha', 'bhendha',
       'ha', 'na', 'ha', 'na', 'a', 'mri', 'té', 'hung', 'pé',
     ],
-    fill: 0.4,
+    fill: 0.7,
     blur: 0.16,
     opacity: { min: 0.42, max: 0.96, exp: 1.5, tilt: true },
   })],
