@@ -2,7 +2,7 @@
 // so an active recitation never mixes two releases or reloads without consent.
 // Run node scripts/update-precache.mjs after editing shipped files.
 // BEGIN GENERATED
-const VERSION = '6bb7816eb23d3524';
+const VERSION = '091927db63fb3449';
 const PRECACHE = [
   "app.css",
   "fonts/EBGaramond-Medium-latin-ext.woff2",
@@ -47,6 +47,7 @@ const PRECACHE = [
   "mantras/vajra-guru.js",
   "mantras/vajrakilaya.js",
   "mantras/vajrasattva.js",
+  "mantras/vajravidarana.js",
   "mantras/white-tara.js",
   "vendor/three@0.184.0/build/three.module.js",
   "vendor/three@0.184.0/examples/jsm/controls/OrbitControls.js"
