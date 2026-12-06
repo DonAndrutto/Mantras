@@ -11,12 +11,15 @@ no build dependencies, with everything (three.js, fonts) served from this reposi
 | `#vajrasattva` | Vajrasattva's hundred-syllable mantra turning around ཧཱུྃ, with ཨོཾ་བཛྲ་སཏྭ་ཨཱཿ standing still around the seed; nectar falling |
 | `#vajra-guru` | The Vajra Guru mantra around ཧྲཱིཿ |
 | `#vajrakilaya` | Vajrakilaya's mantra around ཧཱུྂ (HUNG), both dark blue, with equal gaps between the syllables |
+| `#vajravidarana` | Vajravidarana's dark-green mantra turning around a dark-green ཧཱུྃ (Hung) |
 | `#green-tara` | Green Tara's mantra around ཏཱྃ |
 | `#white-tara` | White Tara's long-life mantra around ཏཱྃ |
 | `#dzambhala` | Dzambhala's mantra around ཛྃ |
 | `#kurukulle` | Kurukulle's approach and accomplishment mantras (switch in Settings → Practice → Mantra) around ཧྲཱིཿ |
 | `#chenrezig` | Om Mani Padme Hum, ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ, around ཧྲཱི༔ |
 | `#amitabha` | Om Ami Dewa Hrih, ༀ་ཨ་མི་དྷེ་ཝ་ཧྲཱི༔, around ཧྲཱི༔ |
+
+Vajravidarana pronunciation: *namash tsenda benza krodhaya \| hulu hulu \| tishtha tishtha \| bhendha bhendha \| hana hana \| amrité hung pé \|\|*
 
 Every mantra moves the same way: by default, the syllables stay upright facing outward
 away from the central seed syllable as the garland turns (**Away from seed**). Choose

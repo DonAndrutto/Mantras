@@ -95,6 +95,16 @@ test('Vajrakilaya keeps its fifteen syllables and punctuation aligned with phone
   }
 });
 
+test('Vajravidarana keeps its six recitation phrases aligned in both scripts', () => {
+  const mantra = MANTRAS.find(m => m.id === 'vajravidarana');
+  const { tibetan, phonetics } = ringSyllables(mantra.rings[0]);
+  assert.equal(mantra.seed.text, 'ཧཱུྃ');
+  assert.deepEqual([tibetan[1], phonetics[1]], ['མཤྕཎྜ་', 'mash tsenda']);
+  const endings = phonetics.filter((_, i) => tibetan[i].endsWith('།'));
+  assert.deepEqual(endings, ['ya', 'lu', 'tishtha', 'bhendha', 'na', 'pé']);
+  assert.deepEqual(phonetics.slice(-5), ['a', 'mri', 'té', 'hung', 'pé']);
+});
+
 test('vendored files match the import map integrity hashes', async () => {
   const html = await readFile(new URL('index.html', root), 'utf8');
   const map = JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]);

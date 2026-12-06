@@ -11,8 +11,9 @@ export function tibetanSyllables(str) {
     .filter(Boolean);
 }
 
-// Phonetics are written one entry per Tibetan syllable, separated by spaces.
+// An explicit list keeps a multiword reading together under one Tibetan glyph group.
 export function phoneticWords(str) {
+  if (Array.isArray(str)) return str;
   return String(str || '').split(/\s+/).filter(Boolean);
 }
 
